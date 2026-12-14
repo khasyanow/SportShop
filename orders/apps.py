@@ -1,5 +1,5 @@
-from django.apps import AppConfig
+from django.apps import AppConfig  # базовый класс конфигурации приложения
 
 
-class OrdersConfig(AppConfig):
-    name = 'orders'
+class OrdersConfig(AppConfig):  # конфиг приложения заказов
+    name = 'orders'  # имя приложения

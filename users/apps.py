@@ -1,5 +1,5 @@
-from django.apps import AppConfig
+from django.apps import AppConfig  # базовый класс конфигурации приложения
 
 
-class UsersConfig(AppConfig):
-    name = 'users'
+class UsersConfig(AppConfig):  # конфиг приложения пользователей
+    name = 'users'  # имя приложения

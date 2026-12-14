@@ -1,0 +1,1234 @@
+[
+{
+    "model": "admin.logentry",
+    "pk": 1,
+    "fields": {
+        "action_time": "2026-10-25T16:49:55.405Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "1",
+        "object_repr": "Тренажеры",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 2,
+    "fields": {
+        "action_time": "2026-10-25T16:50:05.565Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "2",
+        "object_repr": "Гантели",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 3,
+    "fields": {
+        "action_time": "2026-10-25T16:51:04.293Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 4,
+    "fields": {
+        "action_time": "2026-10-25T16:51:56.840Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "2",
+        "object_repr": "Велотренажер",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 5,
+    "fields": {
+        "action_time": "2026-10-26T07:03:12.327Z",
+        "user": 1,
+        "content_type": 9,
+        "object_id": "2",
+        "object_repr": "Заказ №2 от 26.10.2026",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0421\\u0442\\u0430\\u0442\\u0443\\u0441 \\u0437\\u0430\\u043a\\u0430\\u0437\\u0430\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 6,
+    "fields": {
+        "action_time": "2026-10-26T09:01:03.767Z",
+        "user": 1,
+        "content_type": 6,
+        "object_id": "3",
+        "object_repr": "Petya77",
+        "action_flag": 3,
+        "change_message": ""
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 7,
+    "fields": {
+        "action_time": "2026-10-26T09:03:08.254Z",
+        "user": 1,
+        "content_type": 6,
+        "object_id": "4",
+        "object_repr": "Vasya7",
+        "action_flag": 3,
+        "change_message": ""
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 8,
+    "fields": {
+        "action_time": "2026-10-26T09:12:50.222Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0414\\u043e\\u0441\\u0442\\u0443\\u043f\\u0435\\u043d \\u0434\\u043b\\u044f \\u0437\\u0430\\u043a\\u0430\\u0437\\u0430\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 9,
+    "fields": {
+        "action_time": "2026-10-26T09:13:14.808Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0414\\u043e\\u0441\\u0442\\u0443\\u043f\\u0435\\u043d \\u0434\\u043b\\u044f \\u0437\\u0430\\u043a\\u0430\\u0437\\u0430\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 10,
+    "fields": {
+        "action_time": "2026-10-26T09:14:52.640Z",
+        "user": 1,
+        "content_type": 9,
+        "object_id": "2",
+        "object_repr": "Заказ №2 от 26.10.2026",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u041a\\u043e\\u043c\\u043c\\u0435\\u043d\\u0442\\u0430\\u0440\\u0438\\u0439 \\u043a \\u0437\\u0430\\u043a\\u0430\\u0437\\u0443\", \"\\u0421\\u0442\\u0430\\u0442\\u0443\\u0441 \\u0437\\u0430\\u043a\\u0430\\u0437\\u0430\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 11,
+    "fields": {
+        "action_time": "2026-10-26T10:21:08.917Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "3",
+        "object_repr": "Тренажеры -> Кардиотренажеры",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 12,
+    "fields": {
+        "action_time": "2026-10-26T10:21:18.339Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "4",
+        "object_repr": "Силовые тренажеры",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 13,
+    "fields": {
+        "action_time": "2026-10-26T10:21:29.332Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "5",
+        "object_repr": "Спортивные снаряды",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 14,
+    "fields": {
+        "action_time": "2026-10-26T10:21:47.867Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "6",
+        "object_repr": "Спортивные снаряды -> Свободные веса",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 15,
+    "fields": {
+        "action_time": "2026-10-26T10:21:55.473Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "7",
+        "object_repr": "Спортивные снаряды -> Мячи",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 16,
+    "fields": {
+        "action_time": "2026-10-26T10:22:18.567Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "8",
+        "object_repr": "Экипировка и защита",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 17,
+    "fields": {
+        "action_time": "2026-10-26T10:22:31.441Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "9",
+        "object_repr": "Экипировка и защита -> Шлемы и капы",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 18,
+    "fields": {
+        "action_time": "2026-10-26T10:22:40.672Z",
+        "user": 1,
+        "content_type": 7,
+        "object_id": "10",
+        "object_repr": "Экипировка и защита -> Перчатки",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 19,
+    "fields": {
+        "action_time": "2026-10-26T10:24:06.256Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u041a\\u0430\\u0442\\u0435\\u0433\\u043e\\u0440\\u0438\\u044f\", \"\\u0412\\u0438\\u0434 \\u0441\\u043f\\u043e\\u0440\\u0442\\u0430 / \\u041d\\u0430\\u0437\\u043d\\u0430\\u0447\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 20,
+    "fields": {
+        "action_time": "2026-10-26T10:24:28.827Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "2",
+        "object_repr": "Беговая дорожка",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u041a\\u0430\\u0442\\u0435\\u0433\\u043e\\u0440\\u0438\\u044f\", \"\\u041d\\u0430\\u0438\\u043c\\u0435\\u043d\\u043e\\u0432\\u0430\\u043d\\u0438\\u0435 \\u0442\\u043e\\u0432\\u0430\\u0440\\u0430\", \"\\u041e\\u0441\\u0442\\u0430\\u0442\\u043e\\u043a \\u043d\\u0430 \\u0441\\u043a\\u043b\\u0430\\u0434\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 21,
+    "fields": {
+        "action_time": "2026-10-26T10:24:57.769Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "3",
+        "object_repr": "Боксерские перчатки",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 22,
+    "fields": {
+        "action_time": "2026-10-26T10:25:26.806Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "4",
+        "object_repr": "Футбольный мяч",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 23,
+    "fields": {
+        "action_time": "2026-10-26T10:49:44.934Z",
+        "user": 1,
+        "content_type": 12,
+        "object_id": "1",
+        "object_repr": "Футбол",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 24,
+    "fields": {
+        "action_time": "2026-10-26T10:49:48.280Z",
+        "user": 1,
+        "content_type": 12,
+        "object_id": "2",
+        "object_repr": "Бокс",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 25,
+    "fields": {
+        "action_time": "2026-10-26T10:49:51.569Z",
+        "user": 1,
+        "content_type": 12,
+        "object_id": "3",
+        "object_repr": "Фитнес",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 26,
+    "fields": {
+        "action_time": "2026-10-26T10:50:09.813Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "4",
+        "object_repr": "Футбольный мяч",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0412\\u0438\\u0434\\u044b \\u0441\\u043f\\u043e\\u0440\\u0442\\u0430\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 27,
+    "fields": {
+        "action_time": "2026-10-26T10:50:31.098Z",
+        "user": 1,
+        "content_type": 12,
+        "object_id": "4",
+        "object_repr": "Пауэрлифтинг",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 28,
+    "fields": {
+        "action_time": "2026-10-26T10:50:44.336Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0412\\u0438\\u0434\\u044b \\u0441\\u043f\\u043e\\u0440\\u0442\\u0430\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 29,
+    "fields": {
+        "action_time": "2026-10-26T10:51:01.037Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "2",
+        "object_repr": "Беговая дорожка",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0412\\u0438\\u0434\\u044b \\u0441\\u043f\\u043e\\u0440\\u0442\\u0430\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 30,
+    "fields": {
+        "action_time": "2026-10-26T10:51:17.865Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "3",
+        "object_repr": "Боксерские перчатки",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0412\\u0438\\u0434\\u044b \\u0441\\u043f\\u043e\\u0440\\u0442\\u0430\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 31,
+    "fields": {
+        "action_time": "2026-10-30T14:50:16.981Z",
+        "user": 1,
+        "content_type": 9,
+        "object_id": "4",
+        "object_repr": "Заказ №4 от 30.10.2026",
+        "action_flag": 3,
+        "change_message": ""
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 32,
+    "fields": {
+        "action_time": "2026-10-30T15:00:52.417Z",
+        "user": 1,
+        "content_type": 12,
+        "object_id": "5",
+        "object_repr": "Баскетбол",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 33,
+    "fields": {
+        "action_time": "2026-10-30T15:01:44.929Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "5",
+        "object_repr": "Баскетбольный мяч",
+        "action_flag": 1,
+        "change_message": "[{\"added\": {}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 34,
+    "fields": {
+        "action_time": "2026-11-01T14:11:34.018Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "5",
+        "object_repr": "Баскетбольный мяч",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 35,
+    "fields": {
+        "action_time": "2026-11-01T14:12:42.862Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "4",
+        "object_repr": "Футбольный мяч",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 36,
+    "fields": {
+        "action_time": "2026-11-01T14:13:14.611Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "3",
+        "object_repr": "Боксерские перчатки",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 37,
+    "fields": {
+        "action_time": "2026-11-01T14:14:18.918Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "2",
+        "object_repr": "Беговая дорожка",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 38,
+    "fields": {
+        "action_time": "2026-11-01T14:15:07.915Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 39,
+    "fields": {
+        "action_time": "2026-11-08T10:19:17.769Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 40,
+    "fields": {
+        "action_time": "2026-11-08T10:19:30.752Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 41,
+    "fields": {
+        "action_time": "2026-11-08T10:19:40.895Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "admin.logentry",
+    "pk": 42,
+    "fields": {
+        "action_time": "2026-11-08T10:19:57.214Z",
+        "user": 1,
+        "content_type": 8,
+        "object_id": "1",
+        "object_repr": "Гантели 40 кг",
+        "action_flag": 2,
+        "change_message": "[{\"changed\": {\"fields\": [\"\\u0418\\u0437\\u043e\\u0431\\u0440\\u0430\\u0436\\u0435\\u043d\\u0438\\u0435\"]}}]"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "3uj24clxyfulwfwwhr9i93hiyouu85c7",
+    "fields": {
+        "session_data": "eyJjYXJ0Ijp7fSwiZmF2b3JpdGVzIjpbMl19:1xLGVV:j1rH2TyTXJXRogxcfJxKU3xohFZMRKqqj5Gib1N4Ndg",
+        "expire_date": "2026-11-09T08:56:41.405Z"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "dj5jkq8ag9bf4hw3wujertho8238tv38",
+    "fields": {
+        "session_data": ".eJxVjDELgzAQRv_LzUWMSUzPsdCxdOosd7kTpWoh0Un870VwaMf3fY-3QUvr0rdr1tQOAg2YEi6_I1N863w8B-bi5FzcJxrGZ3plTTNN-viIjrdT_iv0lHtooDO12ApLh1STj55RXHCE1qu9ErKpnDgfjGcpmdFLLepCjJG7gJaPaKS0QLPt-xeigTxg:1xQNsB:DRmr9TWBfyQch3N44pVL_bPziIZS0PkPqKDVIlpeNo0",
+        "expire_date": "2026-11-23T11:49:15.871Z"
+    }
+},
+{
+    "model": "sessions.session",
+    "pk": "lh5ujrxhz5jjqrgpf1q6hlo5sg3p12rt",
+    "fields": {
+        "session_data": ".eJxVjDsOgzAQBe-ydWQRf7BNmZ4zoPXuOiaJQMJQIe4eIdHQvpl5OxAuK3T78YABt7UMW5VlGBk60HDbEtJXphPwB6f3rGie1mVM6lTURavqZ5bf63JvBwVrgQ6MR4rSSIvWUdaGImcTjY1sTXSOW-1sluA1ep-FYmqebSDWQdIZejj-MrI7og:1xL2Er:FbDZ1xxHUhCuBixWkfdNnwZz6e3aG71grojdFcgjiW0",
+        "expire_date": "2026-11-08T17:42:33.269Z"
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 1,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$P5HPW8K05RSGQGZi6PC3Bp$g6EQfeiLk5PMuLbPD496X55UD43cOnpOfiZDQlC2OYs=",
+        "last_login": "2026-11-09T11:39:58.579Z",
+        "is_superuser": true,
+        "username": "Airat",
+        "first_name": "Айрат",
+        "last_name": "Хасянов",
+        "email": "hasyanov-aa@mail.ru",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2026-10-25T12:58:20.786Z",
+        "phone": "+79040430216",
+        "address": "",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 2,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$WwqtIXoMAb1wIznGfBxx74$SgEnbYgvrV29wtNrFYLrSqz71suH1z8SD8jVYq4QBEE=",
+        "last_login": "2026-10-26T09:56:08.389Z",
+        "is_superuser": false,
+        "username": "Vasya77",
+        "first_name": "Вася",
+        "last_name": "Петькин",
+        "email": "vaspet@mail.ru",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-10-25T17:42:16.150Z",
+        "phone": "+79999999999",
+        "address": "Васькино-петькино",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 5,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$mxB9iYG2vXXWd54k1bzVXC$DLrESo8xi2vMt2fbSlEs+otBAbvxzo8UnNVsPBNrvAM=",
+        "last_login": "2026-11-09T10:44:52.030Z",
+        "is_superuser": false,
+        "username": "Petya77",
+        "first_name": "Петя",
+        "last_name": "Васькин",
+        "email": "petvas@mail.ru",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-10-26T09:04:03.031Z",
+        "phone": "+79998889988",
+        "address": "Moscow",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 6,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$4nw5IXujSrLvHUMLJnak76$tJ1lJbadwmT7HWUWWG+M9Hln9uubMefCy+9XmkCtCH8=",
+        "last_login": "2026-10-26T10:01:31.219Z",
+        "is_superuser": false,
+        "username": "К",
+        "first_name": "А",
+        "last_name": "Х",
+        "email": "e@mail.ru",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-10-26T10:01:30.513Z",
+        "phone": "2232",
+        "address": "",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 7,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$JBDPNiyWGO1Jb6iIm92oMM$9mTCQ3gsO7NAw5qr27BHC3YYn/iLAf7cdz2nRMDWGNI=",
+        "last_login": "2026-10-26T10:13:18.352Z",
+        "is_superuser": false,
+        "username": "А",
+        "first_name": "КУ",
+        "last_name": "У",
+        "email": "ee@maul.ru",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-10-26T10:13:17.672Z",
+        "phone": "+79524518727",
+        "address": "",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 8,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$11MK8ZC8KZbtpwdINYb4sc$xWLqvmjKpizyacp+ReHHHEtx1OXQJf+bwrR1c+F72TE=",
+        "last_login": "2026-11-08T13:04:54.962Z",
+        "is_superuser": false,
+        "username": "F",
+        "first_name": "FF",
+        "last_name": "F",
+        "email": "herw@mail.ru",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-08T13:04:54.038Z",
+        "phone": "+79053403423",
+        "address": "",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 9,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$OC54yxjcQdkMGKoHO7OpQd$I1vyruiWMaC79DJ43SPHrrMcY0KiGa1boqH8VL6oMfs=",
+        "last_login": "2026-11-09T10:16:41.021Z",
+        "is_superuser": false,
+        "username": "а",
+        "first_name": "а",
+        "last_name": "а",
+        "email": "ha@mail.ru",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-09T10:16:40.107Z",
+        "phone": "+79912345674",
+        "address": "",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "users.customuser",
+    "pk": 10,
+    "fields": {
+        "password": "pbkdf2_sha256$1500000$dPqoIlrjhebDi9RzK3gTxn$uyX6ll+rwOrTfj06Ky5PsgEb8eIuJW3CBMS+DzCStgA=",
+        "last_login": "2026-11-09T11:47:50.865Z",
+        "is_superuser": false,
+        "username": "24234",
+        "first_name": "werwewrwe",
+        "last_name": "wrwr",
+        "email": "ha@qejiqjie.ru",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2026-11-09T11:46:04.096Z",
+        "phone": "+73212222222",
+        "address": "",
+        "groups": [],
+        "user_permissions": []
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+        "name": "Тренажеры",
+        "slug": "trenazhery",
+        "parent": null
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+        "name": "Гантели",
+        "slug": "ganteli",
+        "parent": null
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+        "name": "Кардиотренажеры",
+        "slug": "kardiotrenazhery",
+        "parent": 1
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 4,
+    "fields": {
+        "name": "Силовые тренажеры",
+        "slug": "silovye-trenazhery",
+        "parent": null
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 5,
+    "fields": {
+        "name": "Спортивные снаряды",
+        "slug": "sportivnye-snaryady",
+        "parent": null
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 6,
+    "fields": {
+        "name": "Свободные веса",
+        "slug": "svobodnye-vesa",
+        "parent": 5
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 7,
+    "fields": {
+        "name": "Мячи",
+        "slug": "myachi",
+        "parent": 5
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 8,
+    "fields": {
+        "name": "Экипировка и защита",
+        "slug": "ekipirovka-i-zashita",
+        "parent": null
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 9,
+    "fields": {
+        "name": "Шлемы и капы",
+        "slug": "shlemy-i-kapy",
+        "parent": 8
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 10,
+    "fields": {
+        "name": "Перчатки",
+        "slug": "perchatki",
+        "parent": 8
+    }
+},
+{
+    "model": "catalog.sport",
+    "pk": 1,
+    "fields": {
+        "name": "Футбол",
+        "slug": "futbol"
+    }
+},
+{
+    "model": "catalog.sport",
+    "pk": 2,
+    "fields": {
+        "name": "Бокс",
+        "slug": "boks"
+    }
+},
+{
+    "model": "catalog.sport",
+    "pk": 3,
+    "fields": {
+        "name": "Фитнес",
+        "slug": "fitnes"
+    }
+},
+{
+    "model": "catalog.sport",
+    "pk": 4,
+    "fields": {
+        "name": "Пауэрлифтинг",
+        "slug": "pauerlifting"
+    }
+},
+{
+    "model": "catalog.sport",
+    "pk": 5,
+    "fields": {
+        "name": "Баскетбол",
+        "slug": "basketbol"
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 1,
+    "fields": {
+        "category": 6,
+        "name": "Гантели 40 кг",
+        "slug": "ganteli-40-kg",
+        "image": "products/2026/11/08/2_564.jpg",
+        "description": "Обрезиненные",
+        "specifications": "Металл/резина",
+        "price": "10000.00",
+        "stock": 1,
+        "is_available": true,
+        "created_at": "2026-10-25T16:51:04.289Z",
+        "updated_at": "2026-11-09T11:40:04.960Z",
+        "sports": [
+            4,
+            3
+        ]
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 2,
+    "fields": {
+        "category": 3,
+        "name": "Беговая дорожка",
+        "slug": "velotrenazher",
+        "image": "products/2026/11/01/begovaya-dorozhka-genau-novarun-n5.0.jpg",
+        "description": "Педали есть",
+        "specifications": "Красивый",
+        "price": "50000.00",
+        "stock": 5,
+        "is_available": true,
+        "created_at": "2026-10-25T16:51:56.837Z",
+        "updated_at": "2026-11-01T14:14:18.915Z",
+        "sports": [
+            3
+        ]
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 3,
+    "fields": {
+        "category": 10,
+        "name": "Боксерские перчатки",
+        "slug": "bokserskie-perchatki",
+        "image": "products/2026/11/01/orig_1.jpg",
+        "description": "",
+        "specifications": "",
+        "price": "5000.00",
+        "stock": 9,
+        "is_available": true,
+        "created_at": "2026-10-26T10:24:57.768Z",
+        "updated_at": "2026-11-01T14:13:14.607Z",
+        "sports": [
+            2
+        ]
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 4,
+    "fields": {
+        "category": 7,
+        "name": "Футбольный мяч",
+        "slug": "futbolnyj-myach",
+        "image": "products/2026/11/01/goods_28919_2.jpg",
+        "description": "",
+        "specifications": "",
+        "price": "7000.00",
+        "stock": 0,
+        "is_available": true,
+        "created_at": "2026-10-26T10:25:26.804Z",
+        "updated_at": "2026-11-09T11:49:08.364Z",
+        "sports": [
+            1
+        ]
+    }
+},
+{
+    "model": "catalog.product",
+    "pk": 5,
+    "fields": {
+        "category": 7,
+        "name": "Баскетбольный мяч",
+        "slug": "basketbolnyj-myach",
+        "image": "products/2026/11/01/orig.jpg",
+        "description": "Для баскетбола",
+        "specifications": "Оранжевый",
+        "price": "5000.00",
+        "stock": 0,
+        "is_available": true,
+        "created_at": "2026-10-30T15:01:44.924Z",
+        "updated_at": "2026-11-09T10:38:56.321Z",
+        "sports": [
+            5
+        ]
+    }
+},
+{
+    "model": "cart.favorite",
+    "pk": 16,
+    "fields": {
+        "user": 2,
+        "product": 1,
+        "created_at": "2026-10-26T08:05:05.375Z"
+    }
+},
+{
+    "model": "cart.favorite",
+    "pk": 18,
+    "fields": {
+        "user": 1,
+        "product": 4,
+        "created_at": "2026-10-30T13:24:14.281Z"
+    }
+},
+{
+    "model": "cart.favorite",
+    "pk": 19,
+    "fields": {
+        "user": 1,
+        "product": 1,
+        "created_at": "2026-10-30T15:06:19.068Z"
+    }
+},
+{
+    "model": "cart.favorite",
+    "pk": 22,
+    "fields": {
+        "user": 5,
+        "product": 4,
+        "created_at": "2026-11-09T11:26:55.961Z"
+    }
+},
+{
+    "model": "cart.favorite",
+    "pk": 23,
+    "fields": {
+        "user": 1,
+        "product": 5,
+        "created_at": "2026-11-09T11:39:58.587Z"
+    }
+},
+{
+    "model": "orders.order",
+    "pk": 1,
+    "fields": {
+        "user": 2,
+        "first_name": "Вася",
+        "last_name": "Петькин",
+        "email": "vaspet@mail.ru",
+        "phone": "+79999999999",
+        "address": "Васькино-петькино",
+        "comment": "",
+        "status": "CREATED",
+        "total_cost": "50000.00",
+        "created_at": "2026-10-26T06:38:40.943Z",
+        "updated_at": "2026-10-26T06:38:40.943Z"
+    }
+},
+{
+    "model": "orders.order",
+    "pk": 2,
+    "fields": {
+        "user": 2,
+        "first_name": "Вася",
+        "last_name": "Петькин",
+        "email": "vaspet@mail.ru",
+        "phone": "+79999999999",
+        "address": "Васькино-петькино",
+        "comment": "Нет на складе",
+        "status": "CANCELLED",
+        "total_cost": "10000.00",
+        "created_at": "2026-10-26T06:39:13.982Z",
+        "updated_at": "2026-10-26T09:14:52.638Z"
+    }
+},
+{
+    "model": "orders.order",
+    "pk": 3,
+    "fields": {
+        "user": 2,
+        "first_name": "Вася",
+        "last_name": "Петькин",
+        "email": "vaspet@mail.ru",
+        "phone": "+79999999999",
+        "address": "Васькино-петькино",
+        "comment": "Ноу",
+        "status": "CREATED",
+        "total_cost": "10000.00",
+        "created_at": "2026-10-26T09:15:41.797Z",
+        "updated_at": "2026-10-26T09:15:41.797Z"
+    }
+},
+{
+    "model": "orders.order",
+    "pk": 5,
+    "fields": {
+        "user": 1,
+        "first_name": "Петя",
+        "last_name": "Васькин",
+        "email": "hasyanov-aa@mail.ru",
+        "phone": "+79998889988",
+        "address": "Мск",
+        "comment": "",
+        "status": "CREATED",
+        "total_cost": "17000.00",
+        "created_at": "2026-10-30T15:06:40.801Z",
+        "updated_at": "2026-10-30T15:06:40.801Z"
+    }
+},
+{
+    "model": "orders.order",
+    "pk": 6,
+    "fields": {
+        "user": 1,
+        "first_name": "Айрат",
+        "last_name": "Хасянов",
+        "email": "hasyanov-aa@mail.ru",
+        "phone": "+79040430216",
+        "address": "Москва, ул. Бауманская",
+        "comment": "",
+        "status": "CREATED",
+        "total_cost": "10000.00",
+        "created_at": "2026-11-01T14:21:28.644Z",
+        "updated_at": "2026-11-01T14:21:28.644Z"
+    }
+},
+{
+    "model": "orders.order",
+    "pk": 7,
+    "fields": {
+        "user": 5,
+        "first_name": "Петя",
+        "last_name": "Васькин",
+        "email": "petvas@mail.ru",
+        "phone": "+79998889988",
+        "address": "Moscow",
+        "comment": "",
+        "status": "CREATED",
+        "total_cost": "15000.00",
+        "created_at": "2026-11-09T10:38:56.297Z",
+        "updated_at": "2026-11-09T10:38:56.297Z"
+    }
+},
+{
+    "model": "orders.order",
+    "pk": 8,
+    "fields": {
+        "user": 1,
+        "first_name": "Айрат",
+        "last_name": "Хасянов",
+        "email": "hasyanov-aa@mail.ru",
+        "phone": "+79040430216",
+        "address": "у",
+        "comment": "",
+        "status": "CREATED",
+        "total_cost": "10000.00",
+        "created_at": "2026-11-09T11:40:04.919Z",
+        "updated_at": "2026-11-09T11:40:04.919Z"
+    }
+},
+{
+    "model": "orders.order",
+    "pk": 9,
+    "fields": {
+        "user": 10,
+        "first_name": "werwewrwe",
+        "last_name": "wrwr",
+        "email": "ha@qejiqjie.ru",
+        "phone": "+73212222222",
+        "address": "Москва Борисовские пруды 46к2",
+        "comment": "",
+        "status": "CREATED",
+        "total_cost": "21000.00",
+        "created_at": "2026-11-09T11:49:08.361Z",
+        "updated_at": "2026-11-09T11:49:08.361Z"
+    }
+},
+{
+    "model": "orders.orderitem",
+    "pk": 1,
+    "fields": {
+        "order": 1,
+        "product": 2,
+        "price": "50000.00",
+        "quantity": 1
+    }
+},
+{
+    "model": "orders.orderitem",
+    "pk": 2,
+    "fields": {
+        "order": 2,
+        "product": 1,
+        "price": "10000.00",
+        "quantity": 1
+    }
+},
+{
+    "model": "orders.orderitem",
+    "pk": 3,
+    "fields": {
+        "order": 3,
+        "product": 1,
+        "price": "10000.00",
+        "quantity": 1
+    }
+},
+{
+    "model": "orders.orderitem",
+    "pk": 6,
+    "fields": {
+        "order": 5,
+        "product": 4,
+        "price": "7000.00",
+        "quantity": 1
+    }
+},
+{
+    "model": "orders.orderitem",
+    "pk": 7,
+    "fields": {
+        "order": 5,
+        "product": 1,
+        "price": "10000.00",
+        "quantity": 1
+    }
+},
+{
+    "model": "orders.orderitem",
+    "pk": 8,
+    "fields": {
+        "order": 6,
+        "product": 5,
+        "price": "5000.00",
+        "quantity": 2
+    }
+},
+{
+    "model": "orders.orderitem",
+    "pk": 9,
+    "fields": {
+        "order": 7,
+        "product": 5,
+        "price": "5000.00",
+        "quantity": 3
+    }
+},
+{
+    "model": "orders.orderitem",
+    "pk": 10,
+    "fields": {
+        "order": 8,
+        "product": 1,
+        "price": "10000.00",
+        "quantity": 1
+    }
+},
+{
+    "model": "orders.orderitem",
+    "pk": 11,
+    "fields": {
+        "order": 9,
+        "product": 4,
+        "price": "7000.00",
+        "quantity": 3
+    }
+}
+]

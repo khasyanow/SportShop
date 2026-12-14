@@ -10,99 +10,104 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
-from pathlib import Path
+from pathlib import Path # работа с путями файловой системы
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent # корневая папка проекта
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-!fdep+gk(ih%rv_5@^e!n**s6op$hegblayw1us$1li1avx!dg'
+SECRET_KEY = 'django-insecure-!fdep+gk(ih%rv_5@^e!n**s6op$hegblayw1us$1li1avx!dg' # секретный ключ для подписей и сессий
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = True # режим отладки (выключается на сервере)
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.0.18'] # список разрешенных доменов
 
 
 # Application definition
 
-INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
+INSTALLED_APPS = [  # список подключенных приложений
+    'django.contrib.admin',  # панель администратора
+    'django.contrib.auth',  # подсистема аутентификации
+    'django.contrib.contenttypes',  # типы контента для прав доступа
+    'django.contrib.sessions',  # поддержка серверных сессий
+    'django.contrib.messages',  # всплывающие уведомления
+    'django.contrib.staticfiles',  # управление статическими файлами
 
-    'users.apps.UsersConfig',
-    'catalog.apps.CatalogConfig',
-    'cart.apps.CartConfig',
-    'orders.apps.OrdersConfig',
+    # созданные приложения
+    'users.apps.UsersConfig',  # приложение пользователей
+    'catalog.apps.CatalogConfig',  # приложение каталога
+    'cart.apps.CartConfig',  # приложение корзины и избранного
+    'orders.apps.OrdersConfig',  # приложение заказов
 ]
 
-MIDDLEWARE = [
+MIDDLEWARE = [  # промежуточные обработчики запросов
     'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',  # работа с сессиями
+    'django.middleware.common.CommonMiddleware',  # общие настройки HTTP
+    'django.middleware.csrf.CsrfViewMiddleware',  # защита форм от CSRF-атак
+    'django.contrib.auth.middleware.AuthenticationMiddleware',  # привязка пользователя к запросу
+    'django.contrib.messages.middleware.MessageMiddleware',  # поддержка сообщений
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',  # защита от кликджекинга
 ]
 
-ROOT_URLCONF = 'config.urls'
+ROOT_URLCONF = 'config.urls' # корневой файл маршрутизации
 
-TEMPLATES = [
+TEMPLATES = [ # настройки шаблонизатора
     {
-        'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
-        'APP_DIRS': True,
+        'BACKEND': 'django.template.backends.django.DjangoTemplates', # встроенный движок Django
+        'DIRS': [BASE_DIR / 'templates'], # общая папка HTML-шаблонов
+        'APP_DIRS': True, # искать шаблоны и внутри приложений
         'OPTIONS': {
-            'context_processors': [
-                'django.template.context_processors.debug',
-                'django.template.context_processors.request',
-                'django.contrib.auth.context_processors.auth',
-                'django.contrib.messages.context_processors.messages',
-                'cart.context_processors.cart',
-                'cart.context_processors.favorites',
+            'context_processors': [ # функции, передающие данные во все шаблоны
+                'django.template.context_processors.debug', # отладочная информация
+                'django.template.context_processors.request',  # объект request в шаблонах
+                'django.contrib.auth.context_processors.auth',  # данные о текущем пользователе
+                'django.contrib.messages.context_processors.messages',  # список уведомлений
+
+                'cart.context_processors.cart',  # корзина для всех шаблонов
+                'cart.context_processors.favorites',  # избранное для всех шаблонов
             ],
         },
     },
 ]
 
-WSGI_APPLICATION = 'config.wsgi.application'
+WSGI_APPLICATION = 'config.wsgi.application' # ссылка на WSGI-точку входа
 
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+DATABASES = {  # параметры подключения к базе данных
+    'default': {  # основная БД проекта
+        'ENGINE': 'django.db.backends.postgresql',  # драйвер PostgreSQL
+        'NAME': 'SportShop',
+        'USER': 'postgres',  # логин пользователя СУБД
+        'PASSWORD': '1472',
+        'HOST': 'localhost',  # адрес сервера БД
+        'PORT': '5432',  # стандартный порт PostgreSQL
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
-AUTH_PASSWORD_VALIDATORS = [
+AUTH_PASSWORD_VALIDATORS = [ # правила проверки надежности паролей
     {
-        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
+        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator', # не похож на логин/имя
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
+        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',  # минимум 8 символов
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',
+        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',  # не слишком простой пароль
     },
     {
-        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
+        'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',  # не состоит только из цифр
     },
 ]
 
@@ -114,37 +119,38 @@ LANGUAGE_CODE = 'ru-ru'
 
 TIME_ZONE = 'Europe/Moscow'
 
-USE_I18N = True
+USE_I18N = True # включаем интернационализацию (адаптацию для других языков и регионов)
 
-USE_TZ = True
+USE_TZ = True # храним время в UTC с учетом поясов
 
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = 'static/'  # префикс URL для статических файлов
 
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+MAILERS = {  # настройки почты
+    'default': {  # почтовый бэкенд по умолчанию
+        'BACKEND': 'django.core.mail.backends.console.EmailBackend',  # вывод писем в консоль при отладке
     },
 }
 
-import os
+import os # модуль для работы с путями ОС
 
-AUTH_USER_MODEL = 'users.CustomUser'
+AUTH_USER_MODEL = 'users.CustomUser'  # переопределяем стандартную модель пользователя
 
-STATIC_URL = 'static/'
-STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]  # папка со статикой (JS, CSS)
 
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+MEDIA_URL = '/media/'  # префикс URL для загруженных картинок
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')  # папка хранения фото товаров на диске
 
-AUTHENTICATION_BACKENDS = [
-    'users.backends.EmailOrUsernameModelBackend',
-    'django.contrib.auth.backends.ModelBackend',
+AUTHENTICATION_BACKENDS = [  # способы авторизации в системе
+    'users.backends.EmailOrUsernameModelBackend',  # наш бэкенд (вход по логину или email)
+    'django.contrib.auth.backends.ModelBackend',  # стандартный бэкенд Django
 ]
+
+LOGIN_URL = 'users:login'  # страница перенаправления для неавторизованных пользователей

@@ -1,5 +1,5 @@
-from django.apps import AppConfig
+from django.apps import AppConfig # базовый класс конфигурации приложения
 
 
-class CatalogConfig(AppConfig):
-    name = 'catalog'
+class CatalogConfig(AppConfig): # конфиг приложения каталога
+    name = 'catalog' # имя

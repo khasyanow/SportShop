@@ -1,9 +1,9 @@
-from django.urls import path
-from . import views
+from django.urls import path  # функция для задания URL-маршрутов
+from . import views  # представления пользователей
 
-app_name = 'users'
+app_name = 'users'  # пространство имен приложения
 
-urlpatterns = [
+urlpatterns = [  # список маршрутов личного кабинета и входа
     path('register/', views.register_view, name='register'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),

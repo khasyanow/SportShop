@@ -3,74 +3,74 @@
 {% block title %}{{ product.name }} — СпортМаркет{% endblock %}
 
 {% block content %}
-<nav aria-label="breadcrumb" class="mb-4">
+<nav aria-label="breadcrumb" class="mb-4"> <!-- навигационная цепочка ("хлебные крошки") -->
     <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{% url 'catalog:product_list' %}" class="text-decoration-none">Каталог</a></li>
-        <li class="breadcrumb-item"><a href="{{ product.category.get_absolute_url }}" class="text-decoration-none">{{ product.category.name }}</a></li>
-        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        <li class="breadcrumb-item"><a href="{% url 'catalog:product_list' %}" class="text-decoration-none">Каталог</a></li> <!-- ссылка на каталог -->
+        <li class="breadcrumb-item"><a href="{{ product.category.get_absolute_url }}" class="text-decoration-none">{{ product.category.name }}</a></li> <!-- ссылка на категорию -->
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li> <!-- текущий товар -->
     </ol>
 </nav>
 
-<div class="card shadow-sm border-0 p-4">
+<div class="card shadow-sm border-0 p-4"> <!-- основная карточка товара -->
     <div class="row g-4">
         <!-- Картинка товара -->
-        <div class="col-md-5 text-center">
+        <div class="col-md-5 text-center"> <!-- левая колонка с фото -->
             <div class="ratio ratio-1x1 bg-light rounded d-flex align-items-center justify-content-center">
-                {% if product.image %}
+                {% if product.image %} {# если фотография загружена #}
                     <img src="{{ product.image.url }}" class="img-fluid object-fit-contain p-3" alt="{{ product.name }}">
-                {% else %}
+                {% else %} {# иконка-заглушка если фото нет #}
                     <i class="bi bi-image fs-1 text-muted"></i>
                 {% endif %}
             </div>
         </div>
 
-        <div class="col-md-7">
-            <h2 class="fw-bold mb-2">{{ product.name }}</h2>
-            <div class="mb-3">
+        <div class="col-md-7"> <!-- правая колонка с информацией и покупкой -->
+            <h2 class="fw-bold mb-2">{{ product.name }}</h2> <!-- название товара -->
+            <div class="mb-3"> <!-- бейджи видов спорта и остатка -->
                 <div class="mb-2">
-                    {% if product.sports.all %}
+                    {% if product.sports.all %} {# перебираем связанные виды спорта #}
                         {% for s in product.sports.all %}
                             <span class="badge bg-info text-dark me-1">{{ s.name }}</span>
                         {% endfor %}
-                    {% else %}
+                    {% else %} {# если привязки к спорту нет — товар универсальный #}
                         <span class="badge bg-secondary me-1">Универсальный</span>
                     {% endif %}
                 </div>
-                {% if product.stock > 0 %}
+                {% if product.stock > 0 %} {# выводим точный остаток на складе #}
                     <span class="badge bg-success">В наличии: {{ product.stock }} шт.</span>
                 {% else %}
                     <span class="badge bg-danger">Под заказ</span>
                 {% endif %}
             </div>
 
-            <div class="fs-2 fw-bold text-primary mb-4">{{ product.price }} ₽</div>
+            <div class="fs-2 fw-bold text-primary mb-4">{{ product.price }} ₽</div> <!-- крупная цена -->
 
-            <div class="d-flex gap-3 mb-4">
-                {% if product.id in cart_product_ids %}
+            <div class="d-flex gap-3 mb-4"> <!-- кнопки добавления в корзину и избранное -->
+                {% if product.id in cart_product_ids %} {# если товар уже в корзине #}
                     <a href="{% url 'cart:cart_detail' %}" class="btn btn-success btn-lg px-4 fw-semibold">
                         <i class="bi bi-check-lg me-2"></i>В корзине
                     </a>
-                {% elif product.stock > 0 %}
+                {% elif product.stock > 0 %} {# если есть на складе — форма AJAX-добавления #}
                     <form action="{% url 'cart:cart_add' product.id %}" method="post" class="ajax-add-to-cart">
-                        {% csrf_token %}
+                        {% csrf_token %} {# токен безопасности #}
                         <button type="submit" class="btn btn-warning btn-lg px-4 fw-semibold">
                             <i class="bi bi-cart-plus me-2"></i>Добавить в корзину
                         </button>
                     </form>
-                {% else %}
+                {% else %} {# если остаток 0 #}
                     <button class="btn btn-secondary btn-lg px-4" disabled>Нет в наличии</button>
                 {% endif %}
 
-                <a href="{% url 'cart:favorite_toggle' product.id %}" class="btn {% if product.id in favorite_product_ids %}btn-danger{% else %}btn-outline-danger{% endif %} btn-lg ajax-fav-btn">
+                <a href="{% url 'cart:favorite_toggle' product.id %}" class="btn {% if product.id in favorite_product_ids %}btn-danger{% else %}btn-outline-danger{% endif %} btn-lg ajax-fav-btn"> <!-- кнопка переключения избранного -->
                     <i class="bi {% if product.id in favorite_product_ids %}bi-heart-fill{% else %}bi-heart{% endif %} me-2"></i>
                     {% if product.id in favorite_product_ids %}В избранном{% else %}В избранное{% endif %}
                 </a>
             </div>
 
-            <h5 class="fw-bold mt-4">Описание</h5>
-            <p class="text-muted">{{ product.description|linebreaks }}</p>
+            <h5 class="fw-bold mt-4">Описание</h5> <!-- текстовое описание -->
+            <p class="text-muted">{{ product.description|linebreaks }}</p> {# сохраняем переносы строк #}
 
-            {% if product.specifications %}
+            {% if product.specifications %} {# блок характеристик, если заполнены #}
                 <h5 class="fw-bold mt-4">Характеристики</h5>
                 <p class="text-muted">{{ product.specifications|linebreaks }}</p>
             {% endif %}
@@ -80,15 +80,15 @@
 
 </div>
 
-    {% if recommended_products %}
+    {% if recommended_products %} {# блок рекомендаций из каскадного алгоритма #}
     <div class="mt-5 mb-5">
-        <h4 class="fw-bold mb-4">С этим товаром также покупают</h4>
-        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
-            {% for rec in recommended_products %}
+        <h4 class="fw-bold mb-4">С этим товаром также покупают</h4> <!-- заголовок блока рекомендаций -->
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4"> <!-- сетка до 4 сопутствующих товаров -->
+            {% for rec in recommended_products %} {# перебираем рекомендованные товары #}
             <div class="col favorite-card-col">
-                <div class="card h-100 shadow-sm border-0 d-flex flex-column">
+                <div class="card h-100 shadow-sm border-0 d-flex flex-column"> <!-- карточка рекомендации -->
                     <div class="ratio ratio-4x3 bg-light text-center">
-                        {% if rec.image %}
+                        {% if rec.image %} {# фото рекомендованного товара #}
                             <img src="{{ rec.image.url }}" class="card-img-top object-fit-contain p-2" alt="{{ rec.name }}">
                         {% else %}
                             <div class="d-flex align-items-center justify-content-center text-muted">
@@ -98,8 +98,8 @@
                     </div>
                     <div class="card-body d-flex flex-column">
                         <div class="d-flex justify-content-between align-items-start mb-2">
-                            <span class="badge bg-secondary">{{ rec.category.name }}</span>
-                            <a href="{% url 'cart:favorite_toggle' rec.id %}" class="text-decoration-none ajax-fav-btn" title="В избранное">
+                            <span class="badge bg-secondary">{{ rec.category.name }}</span> <!-- категория рекомендации -->
+                            <a href="{% url 'cart:favorite_toggle' rec.id %}" class="text-decoration-none ajax-fav-btn" title="В избранное"> <!-- кнопка избранного -->
                                 {% if rec.id in favorite_product_ids %}
                                     <i class="bi bi-heart-fill text-danger fs-5"></i>
                                 {% else %}
@@ -108,18 +108,18 @@
                             </a>
                         </div>
 
-                        <h6 class="card-title fw-bold text-truncate" title="{{ rec.name }}">
+                        <h6 class="card-title fw-bold text-truncate" title="{{ rec.name }}"> <!-- название рекомендации -->
                             <a href="{{ rec.get_absolute_url }}" class="text-decoration-none text-dark">{{ rec.name }}</a>
                         </h6>
 
                         <div class="mt-auto pt-2">
-                            <div class="fs-5 fw-bold text-primary mb-3">{{ rec.price }} ₽</div>
+                            <div class="fs-5 fw-bold text-primary mb-3">{{ rec.price }} ₽</div> <!-- цена -->
 
-                            {% if rec.id in cart_product_ids %}
+                            {% if rec.id in cart_product_ids %} {# статус в корзине #}
                                 <a href="{% url 'cart:cart_detail' %}" class="btn btn-success btn-sm w-100 fw-semibold">
                                     <i class="bi bi-check-lg me-1"></i>В корзине
                                 </a>
-                            {% elif rec.stock > 0 %}
+                            {% elif rec.stock > 0 %} {# кнопка быстрого добавления в корзину #}
                                 <form action="{% url 'cart:cart_add' rec.id %}" method="post" class="ajax-add-to-cart">
                                     {% csrf_token %}
                                     <button type="submit" class="btn btn-warning btn-sm w-100 fw-semibold">

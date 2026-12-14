@@ -1,45 +1,44 @@
 {% extends 'base.html' %}
-
 {% block title %}
     {% if category %}{{ category.name }} — СпортМаркет{% else %}Каталог спортинвентаря{% endif %}
 {% endblock %}
 
 {% block content %}
-<div class="row">
-    <aside class="col-lg-3 mb-4">
-        <div class="card shadow-sm border-0 mb-3">
+<div class="row"> <!-- двухколоночный макет страницы -->
+    <aside class="col-lg-3 mb-4"> <!-- левая боковая панель с категориями и фильтрами -->
+        <div class="card shadow-sm border-0 mb-3"> <!-- карточка дерева категорий -->
                     <div class="card-header bg-white fw-bold">Категории</div>
-                    <div class="list-group list-group-flush">
+                    <div class="list-group list-group-flush"> <!-- список категорий -->
 
-                        <a href="{% url 'catalog:product_list' %}" class="list-group-item list-group-item-action {% if not category %}active{% endif %}">
+                        <a href="{% url 'catalog:product_list' %}" class="list-group-item list-group-item-action {% if not category %}active{% endif %}"> <!-- сброс на все товары -->
                             Все категории
                         </a>
 
-                        {% for c in categories %}
+                        {% for c in categories %} {# перебираем родительские категории #}
                             <div class="list-group-item p-0 border-bottom-0 border-top">
-                                <div class="d-flex justify-content-between align-items-center p-2 {% if category == c %}bg-primary text-white{% else %}text-dark{% endif %}">
+                                <div class="d-flex justify-content-between align-items-center p-2 {% if category == c %}bg-primary text-white{% else %}text-dark{% endif %}"> <!-- строка с названием и стрелкой -->
 
-                                    <a href="{{ c.get_absolute_url }}" class="text-decoration-none flex-grow-1 {% if category == c %}text-white fw-bold{% else %}text-dark{% endif %}">
+                                    <a href="{{ c.get_absolute_url }}" class="text-decoration-none flex-grow-1 {% if category == c %}text-white fw-bold{% else %}text-dark{% endif %}"> <!-- ссылка на категорию -->
                                         {{ c.name }}
                                     </a>
 
-                                    {% if c.children.all %}
+                                    {% if c.children.all %} {# если у категории есть подкатегории #}
                                         <button class="btn btn-sm p-0 border-0 {% if category == c %}text-white{% else %}text-muted{% endif %}"
                                                 type="button"
                                                 data-bs-toggle="collapse"
                                                 data-bs-target="#collapse-cat-{{ c.id }}"
-                                                aria-expanded="{% if category == c or category.parent == c %}true{% else %}false{% endif %}">
-                                            <i class="bi bi-chevron-down"></i>
+                                                aria-expanded="{% if category == c or category.parent == c %}true{% else %}false{% endif %}"> <!-- кнопка раскрытия списка подкатегорий -->
+                                            <i class="bi bi-chevron-down"></i> <!-- иконка стрелочки вниз -->
                                         </button>
                                     {% endif %}
                                 </div>
 
-                                {% if c.children.all %}
-                                    <div class="collapse {% if category == c or category.parent == c %}show{% endif %}" id="collapse-cat-{{ c.id }}">
+                                {% if c.children.all %} {# выпадающий блок подкатегорий #}
+                                    <div class="collapse {% if category == c or category.parent == c %}show{% endif %}" id="collapse-cat-{{ c.id }}"> <!-- оставляем открытым если выбрана подкатегория -->
                                         <div class="list-group list-group-flush bg-light">
-                                            {% for sub in c.children.all %}
+                                            {% for sub in c.children.all %} {# перебираем дочерние категории #}
                                                 <a href="{{ sub.get_absolute_url }}"
-                                                   class="list-group-item list-group-item-action bg-transparent border-0 ps-4 small {% if category == sub %}fw-bold text-primary{% endif %}">
+                                                   class="list-group-item list-group-item-action bg-transparent border-0 ps-4 small {% if category == sub %}fw-bold text-primary{% endif %}"> <!-- ссылка на подкатегорию -->
                                                     {{ sub.name }}
                                                 </a>
                                             {% endfor %}
@@ -52,51 +51,51 @@
                     </div>
                 </div>
 
-        <div class="card shadow-sm border-0 p-3">
+        <div class="card shadow-sm border-0 p-3"> <!-- карточка фильтров -->
             <h6 class="fw-bold mb-3">Фильтры</h6>
-            <form method="get">
-                {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+            <form method="get"> <!-- форма фильтрации через GET-параметры -->
+                {% if query %}<input type="hidden" name="q" value="{{ query }}">{% endif %} {# сохраняем поисковый запрос при фильтрации #}
 
-                <div class="mb-3">
+                <div class="mb-3"> <!-- фильтр по виду спорта -->
                     <label class="form-label small fw-semibold">Вид спорта</label>
-                    <select name="sport" class="form-select form-select-sm">
+                    <select name="sport" class="form-select form-select-sm"> <!-- выпадающий список видов спорта -->
                         <option value="">Все виды спорта</option>
-                        {% for s in sports %}
+                        {% for s in sports %} {# перебираем доступные виды спорта #}
                             <option value="{{ s.name }}" {% if current_sport == s.name %}selected{% endif %}>{{ s.name }}</option>
                         {% endfor %}
                     </select>
                 </div>
 
-                <div class="mb-3">
+                <div class="mb-3"> <!-- фильтр по диапазону цен -->
                     <label class="form-label small fw-semibold">Цена (руб.)</label>
                     <div class="d-flex gap-2">
-                        <input type="number" name="price_min" class="form-control form-control-sm" placeholder="От" value="{{ price_min }}">
-                        <input type="number" name="price_max" class="form-control form-control-sm" placeholder="До" value="{{ price_max }}">
+                        <input type="number" name="price_min" min="0" max="9999999" class="form-control form-control-sm" placeholder="От" value="{{ price_min }}">
+                        <input type="number" name="price_max" min="0" max="9999999" class="form-control form-control-sm" placeholder="До" value="{{ price_max }}">
                     </div>
                 </div>
 
                 <button type="submit" class="btn btn-warning btn-sm w-100 fw-semibold mb-2">Применить</button>
-                {% if category %}
+                {% if category %} {# если находимся внутри категории, сбрасываем на нее #}
                     <a href="{{ category.get_absolute_url }}" class="btn btn-outline-secondary btn-sm w-100">Сбросить фильтры</a>
-                {% else %}
+                {% else %} {# иначе сбрасываем на весь каталог #}
                     <a href="{% url 'catalog:product_list' %}" class="btn btn-outline-secondary btn-sm w-100">Сбросить фильтры</a>
                 {% endif %}
             </form>
         </div>
     </aside>
 
-    <section class="col-lg-9">
-        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <section class="col-lg-9"> <!-- правая основная часть с витриной -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2"> <!-- шапка витрины и сортировка -->
             <div>
                 <h4 class="fw-bold mb-0">
-                    {% if category %}{{ category.name }}{% else %}Все товары{% endif %}
+                    {% if category %}{{ category.name }}{% else %}Все товары{% endif %} {# название категории или общий заголовок #}
                 </h4>
-                <span class="text-muted small">Найдено товаров: {{ products.count }}</span>
+                <span class="text-muted small">Найдено товаров: {{ products.count }}</span> <!-- счетчик найденных товаров -->
             </div>
 
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2"> <!-- выпадающий список сортировки -->
                 <label for="sort-select" class="small text-muted text-nowrap fw-semibold mb-0">Сортировать:</label>
-                <select id="sort-select" class="form-select form-select-sm" style="width: auto;" onchange="applySort(this.value)">
+                <select id="sort-select" class="form-select form-select-sm" style="width: auto;" onchange="applySort(this.value)"> <!-- вызов JS при смене сортировки -->
                     <option value="new" {% if current_sort == 'new' %}selected{% endif %}>Сначала новые</option>
                     <option value="price_asc" {% if current_sort == 'price_asc' %}selected{% endif %}>Сначала дешевле</option>
                     <option value="price_desc" {% if current_sort == 'price_desc' %}selected{% endif %}>Сначала дороже</option>
@@ -106,33 +105,33 @@
         </div>
 
         <script>
-        function applySort(sortValue) {
-            const url = new URL(window.location.href);
-            url.searchParams.set('sort', sortValue);
-            window.location.href = url.toString();
+        function applySort(sortValue) { // меняем параметр sort в URL с сохранением остальных фильтров
+            const url = new URL(window.location.href); // берем текущий адрес страницы
+            url.searchParams.set('sort', sortValue); // ставим выбранный тип сортировки
+            window.location.href = url.toString(); // перезагружаем страницу с новым URL
         }
         </script>
 
-        {% if products %}
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                {% for product in products %}
+        {% if products %} {# если по фильтрам найдены товары #}
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4"> <!-- сетка карточек 3 в ряд на ПК -->
+                {% for product in products %} {# перебираем все товары #}
                     <div class="col">
-                        <div class="card h-100 shadow-sm border-0 d-flex flex-column">
+                        <div class="card h-100 shadow-sm border-0 d-flex flex-column"> <!-- карточка товара -->
                             <div class="ratio ratio-4x3 bg-light text-center">
-                                {% if product.image %}
+                                {% if product.image %} {# если загружена картинка #}
                                     <img src="{{ product.image.url }}" class="card-img-top object-fit-contain p-2" alt="{{ product.name }}">
-                                {% else %}
+                                {% else %} {# заглушка если картинки нет #}
                                     <div class="d-flex align-items-center justify-content-center text-muted">
                                         <i class="bi bi-image fs-1"></i>
                                     </div>
                                 {% endif %}
                             </div>
-                            <div class="card-body d-flex flex-column">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="card-body d-flex flex-column"> <!-- контент карточки -->
+                                <div class="d-flex justify-content-between align-items-start mb-2"> <!-- бейдж категории и сердце -->
                                     <span class="badge bg-secondary">{{ product.category.name }}</span>
 
-                                    <a href="{% url 'cart:favorite_toggle' product.id %}" class="text-decoration-none ajax-fav-btn" title="В избранное">
-                                        {% if product.id in favorite_product_ids %}
+                                    <a href="{% url 'cart:favorite_toggle' product.id %}" class="text-decoration-none ajax-fav-btn" title="В избранное"> <!-- кнопка избранного -->
+                                        {% if product.id in favorite_product_ids %} {# закрашиваем если уже в избранном #}
                                             <i class="bi bi-heart-fill text-danger fs-5"></i>
                                         {% else %}
                                             <i class="bi bi-heart text-secondary fs-5"></i>
@@ -140,33 +139,33 @@
                                     </a>
                                 </div>
 
-                                <h6 class="card-title fw-bold text-truncate" title="{{ product.name }}">
+                                <h6 class="card-title fw-bold text-truncate" title="{{ product.name }}"> <!-- название товара -->
                                     <a href="{{ product.get_absolute_url }}" class="text-decoration-none text-dark">{{ product.name }}</a>
                                 </h6>
-                                <p class="card-text small text-muted text-truncate">{{ product.description|default:"Описание отсутствует" }}</p>
+                                <p class="card-text small text-muted text-truncate">{{ product.description|default:"Описание отсутствует" }}</p> <!-- краткое описание -->
 
-                                <div class="mt-auto pt-2">
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="mt-auto pt-2"> <!-- нижняя часть с ценой и кнопками -->
+                                    <div class="d-flex justify-content-between align-items-center mb-2"> <!-- строка цены и остатка -->
                                         <span class="fs-5 fw-bold text-primary">{{ product.price }} ₽</span>
-                                        {% if product.stock > 0 %}
+                                        {% if product.stock > 0 %} {# проверяем наличие на складе #}
                                             <span class="badge bg-success-subtle text-success border border-success-subtle">В наличии: {{ product.stock }}</span>
                                         {% else %}
                                             <span class="badge bg-danger-subtle text-danger">Нет в наличии</span>
                                         {% endif %}
                                     </div>
-                                    <div class="d-flex gap-2">
+                                    <div class="d-flex gap-2"> <!-- кнопки "Подробнее" и "В корзину" -->
                                         <a href="{{ product.get_absolute_url }}" class="btn btn-outline-secondary btn-sm flex-grow-1">Подробнее</a>
 
-                                        {% if product.id in cart_product_ids %}
+                                        {% if product.id in cart_product_ids %} {# если товар уже в корзине #}
                                             <a href="{% url 'cart:cart_detail' %}" class="btn btn-success btn-sm" title="В корзине (перейти)">
                                                 <i class="bi bi-check-lg"></i>
                                             </a>
-                                        {% elif product.stock > 0 %}
-                                            <form action="{% url 'cart:cart_add' product.id %}" method="post" class="d-inline ajax-add-to-cart">
+                                        {% elif product.stock > 0 %} {# если товар в наличии #}
+                                            <form action="{% url 'cart:cart_add' product.id %}" method="post" class="d-inline ajax-add-to-cart"> <!-- форма быстрого добавления -->
                                                 {% csrf_token %}
                                                 <button type="submit" class="btn btn-warning btn-sm" title="В корзину"><i class="bi bi-cart-plus"></i></button>
                                             </form>
-                                        {% else %}
+                                        {% else %} {# если товара нет на складе #}
                                             <button class="btn btn-secondary btn-sm" disabled><i class="bi bi-cart-x"></i></button>
                                         {% endif %}
                                     </div>
@@ -176,8 +175,8 @@
                     </div>
                 {% endfor %}
             </div>
-        {% else %}
-            <div class="card border-0 shadow-sm text-center py-5 my-4">
+        {% else %} {# если ничего не найдено по фильтрам или поиску #}
+            <div class="card border-0 shadow-sm text-center py-5 my-4"> <!-- блок пустой выдачи -->
                 <div class="card-body">
                     <i class="bi bi-search fs-1 text-muted mb-3 d-block"></i>
                     <h5 class="fw-bold text-dark">По вашему запросу товары не найдены</h5>

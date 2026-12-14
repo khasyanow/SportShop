@@ -3,21 +3,21 @@
 {% block title %}Регистрация покупателя — СпортМаркет{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card shadow-sm border-0 p-4">
+<div class="row justify-content-center"> <!-- центрируем форму регистрации -->
+    <div class="col-md-6"> <!-- ширина колонки -->
+        <div class="card shadow-sm border-0 p-4"> <!-- карточка формы -->
             <h3 class="fw-bold text-center mb-4"><i class="bi bi-person-plus me-2"></i>Регистрация</h3>
-            <form method="post">
+            <form method="post"> <!-- отправка регистрационных данных методом POST -->
                 {% csrf_token %}
-                {% for field in form %}
+                {% for field in form %} {# перебираем все поля формы регистрации #}
                     <div class="mb-3">
-                        <label class="form-label fw-semibold">{{ field.label }}</label>
-                        {{ field }}
-                        {% if field.help_text %}
-                            <div class="form-text small">{{ field.help_text }}</div>
+                        <label class="form-label fw-semibold">{{ field.label }}</label> <!-- подпись поля -->
+                        {{ field }} {# HTML-виджет поля ввода #}
+                        {% if field.help_text %} {# если у поля есть подсказка #}
+                            <div class="form-text small">{{ field.help_text }}</div> <!-- выводим подсказку -->
                         {% endif %}
-                        {% for error in field.errors %}
-                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% for error in field.errors %} {# если есть ошибки валидации этого поля #}
+                            <div class="text-danger small mt-1">{{ error }}</div> <!-- показываем текст ошибки красным -->
                         {% endfor %}
                     </div>
                 {% endfor %}
@@ -33,9 +33,9 @@
 
 <script>
     // Автоматическое добавление Bootstrap классов полям формы
-    document.querySelectorAll('input, textarea').forEach(el => {
-        if (el.type !== 'submit' && el.type !== 'hidden') {
-            el.classList.add('form-control');
+    document.querySelectorAll('input, textarea').forEach(el => { // перебираем поля ввода
+        if (el.type !== 'submit' && el.type !== 'hidden') { // пропускаем кнопку отправки и скрытый CSRF-токен
+            el.classList.add('form-control'); // навешиваем стиль Bootstrap
         }
     });
 </script>

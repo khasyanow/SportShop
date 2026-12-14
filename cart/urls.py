@@ -1,7 +1,7 @@
-from django.urls import path
-from . import views
+from django.urls import path # импорт функции path для создания маршрутов URL
+from . import views # импорт представлений текущего приложения cart
 
-app_name = 'cart'
+app_name = 'cart' # пространство имен приложения
 
 urlpatterns = [
     path('', views.cart_detail, name='cart_detail'),
